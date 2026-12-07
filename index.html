@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Walking Dance · Story Summary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Inter:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', 'Noto Naskh Arabic', sans-serif;
+            background: #0d0d12;
+            color: #e8e4dd;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        body.arabic {
+            font-family: 'Noto Naskh Arabic', 'Inter', sans-serif;
+            direction: rtl;
+        }
+
+        body.arabic .topbar { flex-direction: row-reverse; }
+        body.arabic .topbar .credits { text-align: left; }
+        body.arabic .hero h1 { font-family: 'Noto Naskh Arabic', serif; line-height: 1.3; }
+        body.arabic .hero .byline { font-family: 'Noto Naskh Arabic', serif; }
+        body.arabic .timeline { padding-left: 0; padding-right: 2.5rem; }
+        body.arabic .timeline::before { left: auto; right: 7px; }
+        body.arabic .timeline-item::before { left: auto; right: -2.5rem; }
+        body.arabic .timeline-item:hover { transform: translateX(-6px); }
+        body.arabic .section-label::before { display: none; }
+        body.arabic .section-label::after {
+            content: ""; display: inline-block; width: 24px; height: 2px;
+            background: #c9925a; border-radius: 2px; margin-right: 0.6rem;
+        }
+        body.arabic .takeaway-section::before {
+            content: "”"; left: auto; right: 30px;
+            font-family: 'Noto Naskh Arabic', serif;
+        }
+        body.arabic .footer .meta { direction: rtl; }
+        body.arabic .lang-toggle { margin-left: 0; margin-right: auto; }
+        body.arabic .back-top { right: auto; left: 2rem; }
+
+        .bg-glow {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none;
+            background:
+                radial-gradient(ellipse 80% 60% at 10% 0%, rgba(200, 120, 60, 0.18) 0%, transparent 60%),
+                radial-gradient(ellipse 70% 50% at 95% 20%, rgba(180, 80, 140, 0.12) 0%, transparent 55%),
+                radial-gradient(ellipse 60% 50% at 50% 100%, rgba(220, 150, 80, 0.14) 0%, transparent 60%),
+                linear-gradient(180deg, #0d0d12 0%, #121018 50%, #0d0d12 100%);
+            animation: glowShift 14s ease-in-out infinite alternate;
+        }
+
+        @keyframes glowShift {
+            0% { opacity: 0.8; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+        .particles span {
+            position: absolute; width: 3px; height: 3px;
+            background: rgba(255, 200, 140, 0.5); border-radius: 50%;
+            animation: floatUp linear infinite;
+            box-shadow: 0 0 8px rgba(255, 180, 100, 0.6);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) scale(0.3); opacity: 0; }
+        }
+
+        .page {
+            position: relative; z-index: 1; max-width: 1280px;
+            margin: 0 auto; padding: 2.5rem 2rem 4rem;
+        }
+
+        .lang-toggle {
+            display: flex; align-items: center; gap: 0.3rem;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 100px; padding: 0.3rem;
+            margin-left: auto; flex-shrink: 0;
+        }
+
+        .lang-btn {
+            background: transparent; border: none; color: #9a9188;
+            font-family: 'Inter', sans-serif; font-size: 0.82rem;
+            font-weight: 600; padding: 0.45rem 1rem; border-radius: 100px;
+            cursor: pointer; transition: all 0.3s ease;
+            letter-spacing: 0.03em; white-space: nowrap;
+        }
+
+        .lang-btn.active {
+            background: rgba(240,184,122,0.2); color: #f0b87a;
+            box-shadow: 0 0 12px rgba(240,184,122,0.15);
+        }
+
+        .lang-btn:hover:not(.active) { color: #e8e4dd; }
+
+        .topbar {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem;
+            padding: 1.2rem 2rem; background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08); border-radius: 20px;
+            backdrop-filter: blur(20px);
+            animation: fadeDown 0.8s ease both;
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .topbar .badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-size: 0.8rem; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.15em; color: #f0b87a;
+            background: rgba(240,184,122,0.1); padding: 0.5rem 1.1rem;
+            border-radius: 100px; border: 1px solid rgba(240,184,122,0.25);
+            white-space: nowrap;
+        }
+
+        .topbar .credits { font-size: 0.88rem; color: #9a9188; text-align: right; }
+        .topbar .credits strong { color: #e8e4dd; font-weight: 600; }
+
+        .hero { text-align: center; margin-bottom: 4rem; animation: fadeUp 0.9s ease both 0.15s; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero .eyebrow {
+            font-size: 0.85rem; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.35em; color: #c9925a; margin-bottom: 1rem;
+        }
+
+        body.arabic .hero .eyebrow { letter-spacing: normal; font-family: 'Noto Naskh Arabic', sans-serif; }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 900;
+            line-height: 1.15; letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff5e8 0%, #f0b87a 50%, #c98040 100%);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; margin-bottom: 1.2rem;
+            text-shadow: 0 0 80px rgba(240,184,122,0.15);
+        }
+
+        .hero .byline {
+            font-family: 'Playfair Display', serif; font-style: italic;
+            font-size: 1.25rem; color: #a89e92;
+        }
+
+        .hero .divider {
+            width: 80px; height: 2px; margin: 1.8rem auto 0;
+            background: linear-gradient(90deg, transparent, #c98040, transparent);
+        }
+
+        .summary-section {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 28px; padding: 3rem 3.5rem; margin-bottom: 3rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 30px 80px -30px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+            animation: fadeUp 0.9s ease both 0.3s;
+            position: relative; overflow: hidden;
+        }
+
+        .summary-section::before {
+            content: ""; position: absolute; top: 0; left: 0; right: 0;
+            height: 3px; background: linear-gradient(90deg, transparent, #f0b87a, #c98040, transparent);
+            opacity: 0.7;
+        }
+
+        .summary-section .section-label {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.25em; color: #c9925a; margin-bottom: 1.8rem;
+        }
+
+        body.arabic .summary-section .section-label { letter-spacing: normal; font-family: 'Noto Naskh Arabic', sans-serif; }
+
+        .summary-section .section-label::before {
+            content: ""; display: inline-block; width: 24px; height: 2px;
+            background: #c9925a; border-radius: 2px;
+        }
+
+        .summary-text p {
+            font-size: 1.18rem; line-height: 1.85; color: #d8d2c9;
+            margin-bottom: 1.5rem; font-weight: 400;
+        }
+
+        body.arabic .summary-text p { font-size: 1.2rem; line-height: 2; }
+        .summary-text p:last-child { margin-bottom: 0; }
+
+        .highlight {
+            color: #fff0dd; font-weight: 600;
+            background: linear-gradient(135deg, rgba(240,184,122,0.18), rgba(201,128,64,0.12));
+            padding: 0.1rem 0.5rem; border-radius: 8px;
+            border-bottom: 1px solid rgba(240,184,122,0.4);
+            transition: background 0.3s ease;
+        }
+
+        .highlight:hover {
+            background: linear-gradient(135deg, rgba(240,184,122,0.3), rgba(201,128,64,0.2));
+        }
+
+        .summary-text strong { color: #f0b87a; font-weight: 600; }
+
+        .extra-section { margin-bottom: 3rem; animation: fadeUp 0.9s ease both 0.45s; }
+
+        .extra-section .section-label {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.25em; color: #c9925a; margin-bottom: 2rem;
+            padding-left: 0.2rem;
+        }
+
+        body.arabic .extra-section .section-label {
+            letter-spacing: normal; font-family: 'Noto Naskh Arabic', sans-serif;
+            padding-left: 0; padding-right: 0.2rem;
+        }
+
+        .extra-section .section-label::before {
+            content: ""; display: inline-block; width: 24px; height: 2px;
+            background: #c9925a; border-radius: 2px;
+        }
+
+        .timeline { position: relative; padding-left: 2.5rem; }
+
+        .timeline::before {
+            content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px;
+            width: 2px; background: linear-gradient(180deg, #f0b87a, #c98040 50%, transparent);
+            opacity: 0.5;
+        }
+
+        .timeline-item {
+            position: relative; margin-bottom: 2.2rem;
+            background: rgba(255,255,255,0.025);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px; padding: 1.8rem 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        .timeline-item:last-child { margin-bottom: 0; }
+
+        .timeline-item:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(240,184,122,0.25);
+            transform: translateX(6px);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+
+        .timeline-item::before {
+            content: ""; position: absolute; left: -2.5rem; top: 2rem;
+            width: 16px; height: 16px; border-radius: 50%;
+            background: #121018; border: 2.5px solid #f0b87a;
+            box-shadow: 0 0 0 4px rgba(240,184,122,0.12), 0 0 16px rgba(240,184,122,0.35);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover::before {
+            background: #f0b87a;
+            box-shadow: 0 0 0 6px rgba(240,184,122,0.2), 0 0 24px rgba(240,184,122,0.6);
+        }
+
+        .timeline-item h4 {
+            font-family: 'Playfair Display', serif; font-size: 1.3rem;
+            font-weight: 700; color: #f5e6d3; margin-bottom: 0.7rem;
+            letter-spacing: -0.01em;
+        }
+
+        body.arabic .timeline-item h4 { font-family: 'Noto Naskh Arabic', serif; font-size: 1.25rem; }
+
+        .timeline-item p { font-size: 1.02rem; color: #b8b0a6; line-height: 1.75; }
+
+        .symbols-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.2rem; margin-top: 1.5rem;
+        }
+
+        .symbol-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 18px; padding: 1.6rem 1.8rem;
+            transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+            position: relative; overflow: hidden;
+        }
+
+        .symbol-card::after {
+            content: ""; position: absolute; bottom: 0; left: 0; right: 0;
+            height: 2px; background: linear-gradient(90deg, #f0b87a, transparent);
+            opacity: 0; transition: opacity 0.35s ease;
+        }
+
+        .symbol-card:hover {
+            background: rgba(255,255,255,0.055);
+            border-color: rgba(240,184,122,0.25);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px -15px rgba(0,0,0,0.6);
+        }
+
+        .symbol-card:hover::after { opacity: 1; }
+
+        .symbol-card h5 {
+            font-family: 'Playfair Display', serif; font-size: 1.1rem;
+            font-weight: 700; color: #f0b87a; margin-bottom: 0.4rem;
+        }
+
+        body.arabic .symbol-card h5 { font-family: 'Noto Naskh Arabic', serif; }
+
+        .symbol-card p { font-size: 0.95rem; color: #a89e92; line-height: 1.65; }
+
+        .takeaway-section {
+            background: linear-gradient(135deg, rgba(240,184,122,0.08), rgba(201,128,64,0.04));
+            border: 1px solid rgba(240,184,122,0.2);
+            border-radius: 24px; padding: 2.8rem 3rem; margin-bottom: 3rem;
+            text-align: center; position: relative; overflow: hidden;
+            animation: fadeUp 0.9s ease both 0.6s;
+        }
+
+        .takeaway-section::before {
+            content: "“"; position: absolute; top: -20px; left: 30px;
+            font-family: 'Playfair Display', serif; font-size: 10rem;
+            color: rgba(240,184,122,0.08); line-height: 1; pointer-events: none;
+        }
+
+        .takeaway-section .section-label {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.25em; color: #c9925a; margin-bottom: 1.5rem;
+            justify-content: center;
+        }
+
+        body.arabic .takeaway-section .section-label { letter-spacing: normal; font-family: 'Noto Naskh Arabic', sans-serif; }
+
+        .takeaway-section .section-label::before,
+        .takeaway-section .section-label::after {
+            content: ""; display: inline-block; width: 24px; height: 2px;
+            background: #c9925a; border-radius: 2px;
+        }
+
+        .takeaway-section p {
+            font-family: 'Playfair Display', serif; font-size: 1.35rem;
+            font-style: italic; line-height: 1.7; color: #f0e6d8;
+            max-width: 820px; margin: 0 auto; position: relative; z-index: 1;
+        }
+
+        body.arabic .takeaway-section p {
+            font-family: 'Noto Naskh Arabic', serif; font-style: normal;
+            font-size: 1.3rem; line-height: 1.9;
+        }
+
+        .footer {
+            text-align: center; padding-top: 2.5rem;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            animation: fadeUp 0.9s ease both 0.75s;
+        }
+
+        .footer .project-by { font-size: 1rem; font-weight: 700; color: #e8e4dd; margin-bottom: 0.3rem; letter-spacing: 0.02em; }
+        .footer .project-for { font-size: 0.92rem; color: #9a9188; margin-bottom: 1rem; }
+        .footer .meta { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.2em; color: #6b635a; }
+
+        .back-top {
+            position: fixed; bottom: 2rem; right: 2rem; z-index: 100;
+            width: 48px; height: 48px; border-radius: 50%;
+            background: rgba(240,184,122,0.12);
+            border: 1px solid rgba(240,184,122,0.3);
+            color: #f0b87a; font-size: 1.2rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            backdrop-filter: blur(12px); transition: all 0.3s ease;
+            opacity: 0; pointer-events: none; transform: translateY(10px);
+        }
+
+        .back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+        .back-top:hover {
+            background: rgba(240,184,122,0.25); transform: translateY(-3px);
+            box-shadow: 0 10px 25px -8px rgba(240,184,122,0.4);
+        }
+
+        .reveal {
+            opacity: 0; transform: translateY(28px);
+            transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 800px) {
+            .page { padding: 1.5rem 1rem 3rem; }
+            .topbar { padding: 1rem 1.2rem; flex-direction: column; align-items: flex-start; }
+            .topbar .credits { text-align: left; }
+            .lang-toggle { margin-left: 0; margin-top: 0.5rem; }
+            .summary-section { padding: 2rem 1.5rem; }
+            .summary-text p { font-size: 1.05rem; }
+            .timeline { padding-left: 2rem; }
+            .timeline-item { padding: 1.4rem 1.4rem; }
+            .timeline-item::before { left: -2rem; width: 14px; height: 14px; }
+            .timeline-item h4 { font-size: 1.15rem; }
+            .takeaway-section { padding: 2rem 1.5rem; }
+            .takeaway-section p { font-size: 1.1rem; }
+            .back-top { bottom: 1.2rem; right: 1.2rem; width: 42px; height: 42px; }
+            body.arabic .timeline { padding-right: 2rem; }
+            body.arabic .timeline-item::before { right: -2rem; }
+            body.arabic .back-top { right: auto; left: 1.2rem; }
+        }
+
+        @media (max-width: 500px) {
+            .symbols-grid { grid-template-columns: 1fr; }
+            .lang-toggle { width: 100%; justify-content: center; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+    <div class="particles" id="particles"></div>
+    <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+    <div class="page">
+
+        <div class="topbar">
+            <div class="badge" data-en="StudySync · Story Summary" data-ar="ستادي سينك · ملخص القصة">StudySync · Story Summary</div>
+            <div class="credits">
+                <span data-en="From" data-ar="من">From</span> <strong>Rayan Tamer</strong>
+                <span data-en="(Class 7C)" data-ar="(الصف السابع ج)">(Class 7C)</span>
+                &nbsp;·&nbsp;
+                <span data-en="To" data-ar="إلى">To</span> <strong>Mr. Osama Hanafy</strong>
+            </div>
+            <div class="lang-toggle">
+                <button class="lang-btn active" id="langEn" onclick="switchLang('en')">English</button>
+                <button class="lang-btn" id="langAr" onclick="switchLang('ar')">العربية</button>
+            </div>
+        </div>
+
+        <div class="hero">
+            <div class="eyebrow" data-en="A Short Story" data-ar="قصة قصيرة">A Short Story</div>
+            <h1 data-en="The Walking Dance" data-ar="الرقصة الماشية">The Walking Dance</h1>
+            <div class="byline" data-en="by Marcela Fuentes" data-ar="بقلم مارسيلا فوينتس">by Marcela Fuentes</div>
+            <div class="divider"></div>
+        </div>
+
+        <div class="summary-section reveal">
+            <div class="section-label" data-en="Summary" data-ar="الملخص">Summary</div>
+            <div class="summary-text">
+                <p data-en="Gavin feels like an outsider among his wife Aurora's large, close-knit Mexican-American family. While traveling to Texas for a relative's funeral, he tries to earn the men's approval by eating a disgusting Unknown Taco — a family rite of passage. But the stunt only makes him sick and deepens his insecurity."
+                   data-ar="يشعر جافين بأنه غريب بين عائلة زوجته أورورا المكسيكية الأمريكية الكبيرة والمتماسكة. أثناء سفره إلى تكساس لحضور جنازة أحد الأقارب، يحاول كسب موافقة الرجال من خلال أكل تاكو مجهول مقزز — وهو طقس عائلي. لكن الحيلة تجعله مريضًا فقط وتزيد من انعدام ثقته بنفسه.">
+                    Gavin feels like an outsider among his wife Aurora's large, close-knit Mexican-American family. While traveling to Texas for a relative's funeral, he tries to earn the men's approval by eating a disgusting <strong>Unknown Taco</strong> — a family rite of passage. But the stunt only makes him sick and deepens his insecurity.
+                </p>
+                <p data-en="Later, at the funeral, his young son Carlos becomes frightened and upset about death. Seeing his son's distress, Gavin shifts his focus away from impressing the other men. He lifts Carlos and carries him into the family's walking dance, an inclusive cumbia where everyone participates in their own way. By prioritizing his role as a father over his need for approval, Gavin finally finds a genuine sense of belonging."
+                   data-ar="لاحقًا، في الجنازة، يصاب ابنه الصغير كارلوس بالخوف والانزعاج من الموت. عندما يرى جافين ضيق ابنه، يحول تركيزه بعيدًا عن إثارة إعجاب الرجال الآخرين. يرفع كارلوس ويحمله إلى رقصة العائلة الماشية، وهي كومبيا شاملة يشارك فيها الجميع بطريقتهم الخاصة. من خلال إعطاء الأولوية لدوره كأب على حاجته للموافقة، يجد جافين أخيرًا شعورًا حقيقيًا بالانتماء.">
+                    Later, at the funeral, his young son <strong>Carlos</strong> becomes frightened and upset about death. Seeing his son's distress, Gavin shifts his focus away from impressing the other men. He lifts Carlos and carries him into the family's <strong>walking dance</strong>, an inclusive cumbia where everyone participates in their own way. By prioritizing his role as a father over his need for approval, Gavin finally finds a genuine sense of belonging.
+                </p>
+            </div>
+        </div>
+
+        <div class="extra-section">
+            <div class="section-label" data-en="Story Breakdown" data-ar="تفصيل القصة">Story Breakdown</div>
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <h4 data-en="Setting the Scene" data-ar="تحديد المشهد">Setting the Scene</h4>
+                    <p data-en="The story takes place during a road trip from Michigan to Texas. Gavin, Aurora, and their children are traveling to attend the funeral of Aurora's relative. The journey itself highlights Gavin's sense of distance — not just geographically, but culturally. He is far from his own comfort zone and unsure of his place in Aurora's world."
+                       data-ar="تدور القصة خلال رحلة برية من ميشيغان إلى تكساس. يسافر جافين وأورورا وأطفالهما لحضور جنازة أحد أقارب أورورا. الرحلة نفسها تسلط الضوء على إحساس جافين بالبعد — ليس جغرافيًا فحسب، بل ثقافيًا. إنه بعيد عن منطقة راحته وغير متأكد من مكانه في عالم أورورا.">
+                        The story takes place during a road trip from Michigan to Texas. Gavin, Aurora, and their children are traveling to attend the funeral of Aurora's relative. The journey itself highlights Gavin's sense of distance — not just geographically, but culturally. He is far from his own comfort zone and unsure of his place in Aurora's world.
+                    </p>
+                </div>
+                <div class="timeline-item reveal">
+                    <h4 data-en="The Unknown Taco" data-ar="التاكو المجهول">The Unknown Taco</h4>
+                    <p data-en="The Unknown Taco is a family tradition — a kind of endurance test where the men dare each other to eat a taco filled with unknown, often unpleasant ingredients. For Gavin, it's a chance to prove he belongs. He eats the taco, but immediately regrets it. The other men laugh, and Gavin feels humiliated. The moment represents his desperate, misguided attempt to earn acceptance through performance."
+                       data-ar="التاكو المجهول هو تقليد عائلي — نوع من اختبار التحمل حيث يتحدى الرجال بعضهم البعض لأكل تاكو مملوء بمكونات مجهولة وغالبًا غير سارة. بالنسبة لجافين، إنها فرصة لإثبات أنه ينتمي. يأكل التاكو، لكنه يندم فورًا. يضحك الرجال الآخرون، ويشعر جافين بالإذلال. تمثل اللحظة محاولته اليائسة والمضللة لكسب القبول من خلال الأداء.">
+                        The Unknown Taco is a family tradition — a kind of endurance test where the men dare each other to eat a taco filled with unknown, often unpleasant ingredients. For Gavin, it's a chance to prove he belongs. He eats the taco, but immediately regrets it. The other men laugh, and Gavin feels humiliated. The moment represents his desperate, misguided attempt to earn acceptance through performance.
+                    </p>
+                </div>
+                <div class="timeline-item reveal">
+                    <h4 data-en="At the Funeral" data-ar="في الجنازة">At the Funeral</h4>
+                    <p data-en="When the family arrives in Texas, the atmosphere is heavy with grief. Carlos, Gavin's young son, is overwhelmed by the sadness and the unfamiliar rituals. He begins to cry and clings to his father. Gavin, usually awkward and uncertain, is faced with a choice: continue trying to fit in with the men, or focus on his son. He chooses Carlos."
+                       data-ar="عندما تصل العائلة إلى تكساس، يكون الجو مثقلًا بالحزن. كارلوس، ابن جافين الصغير، يغمره الحزن والطقوس غير المألوفة. يبدأ في البكاء ويتشبث بوالده. يواجه جافين، المعتاد على الارتباك وعدم اليقين، خيارًا: الاستمرار في محاولة الاندماج مع الرجال، أو التركيز على ابنه. يختار كارلوس.">
+                        When the family arrives in Texas, the atmosphere is heavy with grief. Carlos, Gavin's young son, is overwhelmed by the sadness and the unfamiliar rituals. He begins to cry and clings to his father. Gavin, usually awkward and uncertain, is faced with a choice: continue trying to fit in with the men, or focus on his son. He chooses Carlos.
+                    </p>
+                </div>
+                <div class="timeline-item reveal">
+                    <h4 data-en="The Walking Dance" data-ar="الرقصة الماشية">The Walking Dance</h4>
+                    <p data-en="The walking dance is a simple cumbia — a slow, rhythmic dance that anyone can join. There are no complicated steps, no performances, no winners. When Gavin steps into the circle with Carlos in his arms, he isn't trying to impress anyone. He is simply present, offering comfort to his son. The family makes space for him, and in that moment, Gavin realizes that belonging was never about earning approval — it was about showing up."
+                       data-ar="الرقصة الماشية هي كومبيا بسيطة — رقصة بطيئة وإيقاعية يمكن لأي شخص الانضمام إليها. لا توجد خطوات معقدة، لا عروض، لا فائزين. عندما يخطو جافين إلى الدائرة وكارلوس بين ذراعيه، فإنه لا يحاول إثارة إعجاب أي شخص. إنه ببساطة حاضر، يقدم الراحة لابنه. تفسح العائلة له المجال، وفي تلك اللحظة، يدرك جافين أن الانتماء لم يكن قط حول كسب الموافقة — بل كان حول الحضور.">
+                        The walking dance is a simple cumbia — a slow, rhythmic dance that anyone can join. There are no complicated steps, no performances, no winners. When Gavin steps into the circle with Carlos in his arms, he isn't trying to impress anyone. He is simply present, offering comfort to his son. The family makes space for him, and in that moment, Gavin realizes that belonging was never about earning approval — it was about showing up.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="extra-section reveal">
+            <div class="section-label" data-en="Key Symbols" data-ar="الرموز الرئيسية">Key Symbols</div>
+            <div class="symbols-grid">
+                <div class="symbol-card">
+                    <h5 data-en="The Unknown Taco" data-ar="التاكو المجهول">The Unknown Taco</h5>
+                    <p data-en="Represents the performative, often painful effort to fit in." data-ar="يمثل الجهد الاستعراضي والمؤلم في كثير من الأحيان للاندماج.">Represents the performative, often painful effort to fit in.</p>
+                </div>
+                <div class="symbol-card">
+                    <h5 data-en="The Walking Dance" data-ar="الرقصة الماشية">The Walking Dance</h5>
+                    <p data-en="Represents inclusive belonging, comfort, and shared grief." data-ar="يمثل الانتماء الشامل والراحة والحزن المشترك.">Represents inclusive belonging, comfort, and shared grief.</p>
+                </div>
+                <div class="symbol-card">
+                    <h5 data-en="Carlos" data-ar="كارلوس">Carlos</h5>
+                    <p data-en="Represents the bridge between Gavin and the family — love that transcends cultural barriers." data-ar="يمثل الجسر بين جافين والعائلة — الحب الذي يتجاوز الحواجز الثقافية.">Represents the bridge between Gavin and the family — love that transcends cultural barriers.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="takeaway-section reveal">
+            <div class="section-label" data-en="Final Takeaway" data-ar="الخلاصة النهائية">Final Takeaway</div>
+            <p data-en="Gavin's journey is not about mastering a culture or winning approval. It's about discovering that acceptance comes from being present for the people who matter. By choosing his son over his own insecurities, Gavin finds his place — not as an outsider, but as a father and a member of the family."
+               data-ar="رحلة جافين ليست عن إتقان ثقافة أو كسب الموافقة. إنها عن اكتشاف أن القبول يأتي من الحضور للأشخاص المهمين. باختيار ابنه على مخاوفه، يجد جافين مكانه — ليس كغريب، بل كأب وفرد من العائلة.">
+                Gavin's journey is not about mastering a culture or winning approval. It's about discovering that acceptance comes from being present for the people who matter. By choosing his son over his own insecurities, Gavin finds his place — not as an outsider, but as a father and a member of the family.
+            </p>
+        </div>
+
+        <div class="footer">
+            <div class="project-by" data-en="Project by Rayan Tamer · Class 7(C)" data-ar="مشروع من ريان تامر · الصف السابع (ج)">Project by Rayan Tamer · Class 7(C)</div>
+            <div class="project-for" data-en="Submitted to Mr. Osama Hanafy" data-ar="مقدم إلى الأستاذ أسامة حنفي">Submitted to Mr. Osama Hanafy</div>
+            <div class="meta" data-en="StudySync · The Walking Dance · Story Summary" data-ar="ستادي سينك · الرقصة الماشية · ملخص القصة">StudySync · The Walking Dance · Story Summary</div>
+        </div>
+
+    </div>
+
+    <script>
+        function switchLang(lang) {
+            const body = document.body;
+            const enBtn = document.getElementById('langEn');
+            const arBtn = document.getElementById('langAr');
+
+            if (lang === 'ar') {
+                body.classList.add('arabic');
+                arBtn.classList.add('active');
+                enBtn.classList.remove('active');
+            } else {
+                body.classList.remove('arabic');
+                enBtn.classList.add('active');
+                arBtn.classList.remove('active');
+            }
+
+            const elements = document.querySelectorAll('[data-en][data-ar]');
+            elements.forEach(el => {
+                const text = lang === 'ar' ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+                if (text) {
+                    el.innerHTML = text;
+                }
+            });
+
+            document.documentElement.lang = lang;
+
+            setTimeout(() => {
+                const reveals = document.querySelectorAll('.reveal');
+                reveals.forEach(el => {
+                    if (!el.classList.contains('visible')) {
+                        const rect = el.getBoundingClientRect();
+                        if (rect.top < window.innerHeight - 40) {
+                            el.classList.add('visible');
+                        }
+                    }
+                });
+            }, 100);
+        }
+
+        (function() {
+            const container = document.getElementById('particles');
+            const count = 28;
+            for (let i = 0; i < count; i++) {
+                const span = document.createElement('span');
+                span.style.left = Math.random() * 100 + '%';
+                span.style.bottom = Math.random() * 100 + '%';
+                span.style.animationDuration = (8 + Math.random() * 14) + 's';
+                span.style.animationDelay = (Math.random() * 12) + 's';
+                span.style.width = (1 + Math.random() * 3) + 'px';
+                span.style.height = span.style.width;
+                span.style.opacity = 0.2 + Math.random() * 0.5;
+                container.appendChild(span);
+            }
+        })();
+
+        (function() {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            reveals.forEach(el => observer.observe(el));
+        })();
+
+        (function() {
+            const btn = document.getElementById('backTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 400) {
+                    btn.classList.add('visible');
+                } else {
+                    btn.classList.remove('visible');
+                }
+            });
+            btn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        })();
+    </script>
+</body>
+</html>
